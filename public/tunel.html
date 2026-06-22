@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Túnel</title>
+
+<style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+}
+
+body{
+overflow:hidden;
+background:black;
+}
+
+canvas{
+display:block;
+}
+
+</style>
+
+</head>
+
+<body>
+
+<canvas id="c"></canvas>
+
+<script>
+
+const canvas =
+document.getElementById("c");
+
+const ctx =
+canvas.getContext("2d");
+
+canvas.width =
+window.innerWidth;
+
+canvas.height =
+window.innerHeight;
+
+const stars = [];
+
+for(let i=0;i<2000;i++){
+
+    stars.push({
+
+        x:(Math.random()-0.5)*2000,
+        y:(Math.random()-0.5)*2000,
+        z:Math.random()*2000
+
+    });
+
+}
+
+function animate(){
+
+    ctx.fillStyle="black";
+    ctx.fillRect(
+        0,
+        0,
+        canvas.width,
+        canvas.height
+    );
+
+    for(const star of stars){
+
+        star.z -= 25;
+
+        if(star.z <= 0){
+
+            star.z = 2000;
+
+            star.x =
+            (Math.random()-0.5)*2000;
+
+            star.y =
+            (Math.random()-0.5)*2000;
+
+        }
+
+        const k =
+        128 / star.z;
+
+        const x =
+        star.x * k +
+        canvas.width/2;
+
+        const y =
+        star.y * k +
+        canvas.height/2;
+
+        const size =
+        (1-star.z/2000)*6;
+
+        ctx.fillStyle =
+        "#b388ff";
+
+        ctx.fillRect(
+            x,
+            y,
+            size,
+            size*6
+        );
+
+    }
+
+    requestAnimationFrame(
+        animate
+    );
+
+}
+
+animate();
+
+setTimeout(() => {
+   window.location.href = "/universo.html";
+}, 5000);
+</script>
+
+<audio id="music" autoplay loop>
+    <source src="/those_eyes.mp3" type="audio/mpeg">
+</audio>
+
+<audio id="music" loop>
+    <source src="/those_eyes.mp3" type="audio/mpeg">
+</audio>
+
+<script>
+
+const music =
+document.getElementById("music");
+
+const savedTime =
+sessionStorage.getItem(
+    "musicTime"
+);
+
+if(savedTime){
+
+    music.currentTime =
+    parseFloat(savedTime);
+
+}
+
+music.play();
+
+</script>
+
+</body>
+</html>
